@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: default
+  name: pod-reader
+rules:
+  # 1. Core API group ("") - Read-only access
+  - apiGroups: [""]
+    resources: ["secret", "configmaps"]
+    verbs: ["get"]
+
+  # 2. Core API group ("") - Pod logs subresource
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+
+  # 3. Apps API group ("apps") - Read & scale/modify deployments
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "watch", "list", "create", "update", "patch", "delete"]
+
