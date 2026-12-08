@@ -1,5 +1,5 @@
-### CKA Preparation###
-# prerequisites:(linux commands)
+# CKA Preparation
+##prerequisites:(linux commands)
 
 cat ~/.docker/config.json
 cat ~/.gitconfig
@@ -12,6 +12,7 @@ echo 'export do="--dry-run=client -o yaml"' >> ~/.bashrc
 echo $do
 
 # create multi node cluster 
+<img width="820" height="490" alt="image" src="https://github.com/user-attachments/assets/46e7485f-b4c7-4915-a5b1-9bfc2b1fd68d" />
 
 
 # get nodes 
