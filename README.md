@@ -1,5 +1,5 @@
 # CKA Preparation
-##prerequisites:(linux commands)
+## prerequisites:(linux commands)
 
 cat ~/.docker/config.json
 cat ~/.gitconfig
@@ -12,8 +12,7 @@ echo 'export do="--dry-run=client -o yaml"' >> ~/.bashrc
 echo $do
 
 # create multi node cluster 
-<img width="820" height="490" alt="image" src="https://github.com/user-attachments/assets/46e7485f-b4c7-4915-a5b1-9bfc2b1fd68d" />
-
+<img width="690" height="109" alt="image" src="https://github.com/user-attachments/assets/995fd687-9c4f-4a3b-8550-0484e6c0c4b1" />
 
 # get nodes 
 
@@ -64,6 +63,22 @@ affinity:
         - matchExpressions:
           - key: node-role.kubernetes.io/app
             operator: Exists
+            
+  • matchFields targets Kubernetes object metadata (such as metadata.name):yaml
+nodeSelectorTerms:
+- matchFields:
+  - key: metadata.name
+    operator: In
+    values:
+    - mala-worker
+
+• matchExpressions targets node labels (such as kubernetes.io/hostname):yaml
+nodeSelectorTerms:
+- matchExpressions:
+  - key: kubernetes.io/hostname
+    operator: In
+    values:
+    - mala-worker2          
 
 # Node Draining & High Availability
   kubectl drain mala-worker --ignore-daemonsets --delete-emptydir-data
